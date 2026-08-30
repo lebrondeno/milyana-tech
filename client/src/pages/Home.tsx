@@ -184,12 +184,16 @@ const projects = [
 
 function scrollToId(id: string, closeMenu?: () => void) {
   closeMenu?.();
-  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  document
+    .getElementById(id)
+    ?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [selectedProject, setSelectedProject] = useState<(typeof projects)[number] | null>(null);
+  const [selectedProject, setSelectedProject] = useState<
+    (typeof projects)[number] | null
+  >(null);
   const [submitted, setSubmitted] = useState(false);
 
   const closeMenu = () => setMenuOpen(false);
@@ -205,14 +209,22 @@ export default function Home() {
       `Details: ${String(form.get("details") || "")}`,
     ].join("\n");
     setSubmitted(true);
-    window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    window.open(
+      `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
   };
 
   return (
     <div className="site-shell" id="top">
       <header className={`site-header ${menuOpen ? "menu-is-open" : ""}`}>
         <div className="header-inner">
-          <button className="brand-lockup" onClick={() => scrollToId("top", closeMenu)} aria-label="Milyana Tech home">
+          <button
+            className="brand-lockup"
+            onClick={() => scrollToId("top", closeMenu)}
+            aria-label="Milyana Tech home"
+          >
             <span className="brand-mark" aria-hidden="true">
               <span />
               <span />
@@ -229,7 +241,12 @@ export default function Home() {
             <button onClick={() => scrollToId("about")}>About</button>
           </nav>
 
-          <a className="header-cta" href={whatsappHref} target="_blank" rel="noreferrer">
+          <a
+            className="header-cta"
+            href={whatsappHref}
+            target="_blank"
+            rel="noreferrer"
+          >
             <MessageCircle size={16} strokeWidth={2.2} />
             Talk on WhatsApp
             <ArrowUpRight size={15} />
@@ -237,7 +254,7 @@ export default function Home() {
 
           <button
             className="menu-toggle"
-            onClick={() => setMenuOpen((open) => !open)}
+            onClick={() => setMenuOpen(open => !open)}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
           >
@@ -252,10 +269,19 @@ export default function Home() {
             ["about", "About"],
             ["contact", "Contact"],
           ].map(([id, label]) => (
-            <button key={id} onClick={() => scrollToId(id, closeMenu)}>{label}</button>
+            <button key={id} onClick={() => scrollToId(id, closeMenu)}>
+              {label}
+            </button>
           ))}
-          <a className="mobile-nav-cta" href={whatsappHref} target="_blank" rel="noreferrer" onClick={closeMenu}>
-            <MessageCircle size={17} /> WhatsApp 0715 431 391 <ArrowUpRight size={16} />
+          <a
+            className="mobile-nav-cta"
+            href={whatsappHref}
+            target="_blank"
+            rel="noreferrer"
+            onClick={closeMenu}
+          >
+            <MessageCircle size={17} /> WhatsApp 0715 431 391{" "}
+            <ArrowUpRight size={16} />
           </a>
         </div>
       </header>
@@ -263,73 +289,174 @@ export default function Home() {
       <main>
         <section className="hero-section" aria-labelledby="hero-title">
           <div className="hero-image-wrap">
-            <img src="https://picsum.photos/id/1071/1600/1200" alt="Active multi-storey building construction site with crane and scaffolding" />
+            <img
+              src="https://picsum.photos/id/1071/1600/1200"
+              alt="Active multi-storey building construction site with crane and scaffolding"
+            />
             <div className="hero-image-shade" />
           </div>
-          <div className="hero-gridline hero-gridline-left" aria-hidden="true" />
-          <div className="hero-gridline hero-gridline-bottom" aria-hidden="true" />
+          <div
+            className="hero-gridline hero-gridline-left"
+            aria-hidden="true"
+          />
+          <div
+            className="hero-gridline hero-gridline-bottom"
+            aria-hidden="true"
+          />
           <div className="hero-content page-width">
-            <div className="eyebrow light-eyebrow"><Crosshair size={13} /> Construction technology / Nairobi</div>
-            <h1 id="hero-title">Make the<br /><em>build</em> visible.</h1>
-            <p className="hero-lede">Construction, structures and electrical systems coordinated by one team — so the work moves with fewer blind spots.</p>
+            <div className="eyebrow light-eyebrow">
+              <Crosshair size={13} /> Construction technology / Nairobi
+            </div>
+            <h1 id="hero-title">
+              Make the
+              <br />
+              <em>build</em> visible.
+            </h1>
+            <p className="hero-lede">
+              Construction, structures and electrical systems coordinated by one
+              team — so the work moves with fewer blind spots.
+            </p>
             <div className="hero-actions">
-              <a className="button button-primary" href={whatsappHref} target="_blank" rel="noreferrer">
-                <MessageCircle size={17} /> Start a WhatsApp chat <ArrowUpRight size={16} />
+              <a
+                className="button button-primary"
+                href={whatsappHref}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <MessageCircle size={17} /> Start a WhatsApp chat{" "}
+                <ArrowUpRight size={16} />
               </a>
-              <button className="text-link light-link" onClick={() => scrollToId("projects")}>
+              <button
+                className="text-link light-link"
+                onClick={() => scrollToId("projects")}
+              >
                 See selected work <ArrowDownRight size={16} />
               </button>
             </div>
             <div className="hero-meta">
-              <div><span className="meta-key">01</span><span>Site-first thinking</span></div>
-              <div><span className="meta-key">02</span><span>One accountable team</span></div>
-              <div><span className="meta-key">03</span><span>Clear handover path</span></div>
+              <div>
+                <span className="meta-key">01</span>
+                <span>Site-first thinking</span>
+              </div>
+              <div>
+                <span className="meta-key">02</span>
+                <span>One accountable team</span>
+              </div>
+              <div>
+                <span className="meta-key">03</span>
+                <span>Clear handover path</span>
+              </div>
             </div>
           </div>
-          <div className="hero-note"><span>PROJECT BRIEF</span><strong>MT / 001</strong></div>
-          <div className="scroll-cue"><span>Scroll to explore</span><span className="scroll-line" /></div>
+          <div className="hero-note">
+            <span>PROJECT BRIEF</span>
+            <strong>MT / 001</strong>
+          </div>
+          <div className="scroll-cue">
+            <span>Scroll to explore</span>
+            <span className="scroll-line" />
+          </div>
         </section>
 
-        <section className="intro-section page-width" id="about" aria-labelledby="intro-title">
-          <div className="section-kicker"><span className="section-index">01</span><span>Why Milyana Tech</span><span className="rule" /></div>
+        <section
+          className="intro-section page-width"
+          id="about"
+          aria-labelledby="intro-title"
+        >
+          <div className="section-kicker">
+            <span className="section-index">01</span>
+            <span>Why Milyana Tech</span>
+            <span className="rule" />
+          </div>
           <div className="intro-layout">
             <div>
-              <h2 id="intro-title">Good construction starts with a clearer <span>brief.</span></h2>
+              <h2 id="intro-title">
+                Good construction starts with a clearer <span>brief.</span>
+              </h2>
             </div>
             <div className="intro-copy">
-              <p className="lead-copy">The site is where the decisions become real. Milyana Tech brings the structure, systems and management around the same table — before the gaps become expensive.</p>
+              <p className="lead-copy">
+                The site is where the decisions become real. Milyana Tech brings
+                the structure, systems and management around the same table —
+                before the gaps become expensive.
+              </p>
               <div className="intro-points">
-                <div><Check size={16} /><span>Drawings and site conditions read together.</span></div>
-                <div><Check size={16} /><span>Scope, schedule and accountability in one line of sight.</span></div>
-                <div><Check size={16} /><span>Practical updates for owners, teams and contractors.</span></div>
+                <div>
+                  <Check size={16} />
+                  <span>Drawings and site conditions read together.</span>
+                </div>
+                <div>
+                  <Check size={16} />
+                  <span>
+                    Scope, schedule and accountability in one line of sight.
+                  </span>
+                </div>
+                <div>
+                  <Check size={16} />
+                  <span>
+                    Practical updates for owners, teams and contractors.
+                  </span>
+                </div>
               </div>
-              <button className="text-link dark-link" onClick={() => scrollToId("contact")}>Talk through your build <ArrowUpRight size={16} /></button>
+              <button
+                className="text-link dark-link"
+                onClick={() => scrollToId("contact")}
+              >
+                Talk through your build <ArrowUpRight size={16} />
+              </button>
             </div>
           </div>
           <div className="brief-strip">
-            <div><span className="strip-label">FIELD NOTE</span><span className="strip-value">Make the next decision on evidence, not assumption.</span></div>
-            <div className="strip-location"><MapPin size={15} /> Industrial Area / Nairobi</div>
+            <div>
+              <span className="strip-label">FIELD NOTE</span>
+              <span className="strip-value">
+                Make the next decision on evidence, not assumption.
+              </span>
+            </div>
+            <div className="strip-location">
+              <MapPin size={15} /> Industrial Area / Nairobi
+            </div>
           </div>
         </section>
 
-        <section className="services-section dark-section" id="services" aria-labelledby="services-title">
+        <section
+          className="services-section dark-section"
+          id="services"
+          aria-labelledby="services-title"
+        >
           <div className="page-width">
-            <div className="section-kicker light-kicker"><span className="section-index">02</span><span>What we build</span><span className="rule" /></div>
+            <div className="section-kicker light-kicker">
+              <span className="section-index">02</span>
+              <span>What we build</span>
+              <span className="rule" />
+            </div>
             <div className="section-heading-row">
-              <h2 id="services-title">From groundworks<br /><span>to handover.</span></h2>
-              <p>One construction partner across the moments where detail matters most.</p>
+              <h2 id="services-title">
+                From groundworks
+                <br />
+                <span>to handover.</span>
+              </h2>
+              <p>
+                One construction partner across the moments where detail matters
+                most.
+              </p>
             </div>
             <div className="services-list">
-              {serviceGroups.map((group) => (
+              {serviceGroups.map(group => (
                 <div className="service-group" key={group.group}>
                   <div className="service-group-label">{group.group}</div>
-                  {group.items.map((service) => {
+                  {group.items.map(service => {
                     const Icon = service.icon;
                     return (
                       <article className="service-row" key={service.number}>
                         <div className="service-number">{service.number}</div>
-                        <div className="service-icon"><Icon size={23} strokeWidth={1.7} /></div>
-                        <div className="service-title-block"><span>{service.label}</span><h3>{service.title}</h3></div>
+                        <div className="service-icon">
+                          <Icon size={23} strokeWidth={1.7} />
+                        </div>
+                        <div className="service-title-block">
+                          <span>{service.label}</span>
+                          <h3>{service.title}</h3>
+                        </div>
                         <p>{service.body}</p>
                         <ArrowUpRight className="service-arrow" size={18} />
                       </article>
@@ -341,18 +468,40 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="process-section page-width" id="process" aria-labelledby="process-title">
-          <div className="section-kicker"><span className="section-index">03</span><span>How a build runs</span><span className="rule" /></div>
+        <section
+          className="process-section page-width"
+          id="process"
+          aria-labelledby="process-title"
+        >
+          <div className="section-kicker">
+            <span className="section-index">03</span>
+            <span>How a build runs</span>
+            <span className="rule" />
+          </div>
           <div className="process-layout">
             <div className="process-intro">
-              <h2 id="process-title">A steady sequence<br /><span>beats a scramble.</span></h2>
-              <p>We keep the work legible from the first site walk to the final inspection. Every stage has a next action, an owner and a reason.</p>
-              <div className="process-mark" aria-hidden="true"><Ruler size={22} /><span>FIELD / READY</span></div>
+              <h2 id="process-title">
+                A steady sequence
+                <br />
+                <span>beats a scramble.</span>
+              </h2>
+              <p>
+                We keep the work legible from the first site walk to the final
+                inspection. Every stage has a next action, an owner and a
+                reason.
+              </p>
+              <div className="process-mark" aria-hidden="true">
+                <Ruler size={22} />
+                <span>FIELD / READY</span>
+              </div>
             </div>
             <div className="process-steps">
               {process.map((item, index) => (
                 <div className="process-step" key={item.stage}>
-                  <div className="step-top"><span>{item.stage}</span><span>0{index + 1}</span></div>
+                  <div className="step-top">
+                    <span>{item.stage}</span>
+                    <span>0{index + 1}</span>
+                  </div>
                   <h3>{item.title}</h3>
                   <p>{item.body}</p>
                 </div>
@@ -361,47 +510,153 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="projects-section" id="projects" aria-labelledby="projects-title">
+        <section
+          className="projects-section"
+          id="projects"
+          aria-labelledby="projects-title"
+        >
           <div className="page-width">
-            <div className="section-kicker"><span className="section-index">04</span><span>Selected work / visual index</span><span className="rule" /></div>
+            <div className="section-kicker">
+              <span className="section-index">04</span>
+              <span>Selected work / visual index</span>
+              <span className="rule" />
+            </div>
             <div className="section-heading-row projects-heading">
-              <h2 id="projects-title">The work is<br /><span>the proof.</span></h2>
-              <p>Active sites, unfinished structures and the details that move a project forward.</p>
+              <h2 id="projects-title">
+                The work is
+                <br />
+                <span>the proof.</span>
+              </h2>
+              <p>
+                Active sites, unfinished structures and the details that move a
+                project forward.
+              </p>
             </div>
             <div className="projects-grid">
-              {projects.map((project) => (
-                <button className={project.size} key={project.id} onClick={() => setSelectedProject(project)} aria-label={`Open project image: ${project.caption}`}>
+              {projects.map(project => (
+                <button
+                  className={project.size}
+                  key={project.id}
+                  onClick={() => setSelectedProject(project)}
+                  aria-label={`Open project image: ${project.caption}`}
+                >
                   <img src={project.image} alt={project.alt} />
                   <span className="project-overlay" />
-                  <span className="project-meta"><span>{project.id} / {project.type}</span><ArrowUpRight size={18} /></span>
+                  <span className="project-meta">
+                    <span>
+                      {project.id} / {project.type}
+                    </span>
+                    <ArrowUpRight size={18} />
+                  </span>
                   <span className="project-caption">{project.caption}</span>
                 </button>
               ))}
             </div>
-            <div className="projects-footer"><span>All imagery represents construction in progress.</span><span>Scroll / click to inspect <ArrowUpRight size={14} /></span></div>
+            <div className="projects-footer">
+              <span>All imagery represents construction in progress.</span>
+              <span>
+                Scroll / click to inspect <ArrowUpRight size={14} />
+              </span>
+            </div>
           </div>
         </section>
 
-        <section className="contact-section dark-section" id="contact" aria-labelledby="contact-title">
+        <section
+          className="contact-section dark-section"
+          id="contact"
+          aria-labelledby="contact-title"
+        >
           <div className="page-width contact-layout">
             <div className="contact-copy">
-              <div className="section-kicker light-kicker"><span className="section-index">05</span><span>Start a project</span><span className="rule" /></div>
-              <h2 id="contact-title">Tell us what<br /><span>you’re building.</span></h2>
-              <p>Send the basics. We’ll pick up the conversation on WhatsApp and help shape the next practical step.</p>
-              <a className="whatsapp-line" href={whatsappHref} target="_blank" rel="noreferrer"><MessageCircle size={18} /> <span>0715 431 391</span> <ArrowUpRight size={16} /></a>
+              <div className="section-kicker light-kicker">
+                <span className="section-index">05</span>
+                <span>Start a project</span>
+                <span className="rule" />
+              </div>
+              <h2 id="contact-title">
+                Tell us what
+                <br />
+                <span>you’re building.</span>
+              </h2>
+              <p>
+                Send the basics. We’ll pick up the conversation on WhatsApp and
+                help shape the next practical step.
+              </p>
+              <a
+                className="whatsapp-line"
+                href={whatsappHref}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <MessageCircle size={18} /> <span>0715 431 391</span>{" "}
+                <ArrowUpRight size={16} />
+              </a>
               <div className="contact-details">
-                <div><span>Site office</span><strong>Industrial Area, Nairobi, Kenya</strong></div>
-                <div><span>Response</span><strong>Usually within two working days</strong></div>
+                <div>
+                  <span>Site office</span>
+                  <strong>Industrial Area, Nairobi, Kenya</strong>
+                </div>
+                <div>
+                  <span>Response</span>
+                  <strong>Usually within two working days</strong>
+                </div>
               </div>
             </div>
             <form className="quote-form" onSubmit={handleQuoteSubmit}>
-              <div className="form-heading"><span>PROJECT INTAKE</span><CircleDot size={17} /></div>
-              <label>Full name<input name="name" type="text" placeholder="Your name" required /></label>
-              <label>Phone number<input name="phone" type="tel" placeholder="0715 431 391" required /></label>
-              <label>Project type<select name="service" defaultValue="Building construction"><option>Building construction</option><option>Tower / mast construction</option><option>Electrical installation</option><option>Foundations & earthworks</option><option>Maintenance contract</option><option>Other</option></select><ChevronDown size={16} /></label>
-              <label>Project details<textarea name="details" placeholder="Location, rough size, timeline..." rows={4} /></label>
-              <button className="button button-primary form-submit" type="submit"><MessageCircle size={17} /> {submitted ? "Opening WhatsApp..." : "Send via WhatsApp"} <ArrowUpRight size={16} /></button>
-              <p className="form-note">This opens a WhatsApp message addressed to the Milyana Tech team.</p>
+              <div className="form-heading">
+                <span>PROJECT INTAKE</span>
+                <CircleDot size={17} />
+              </div>
+              <label>
+                Full name
+                <input
+                  name="name"
+                  type="text"
+                  placeholder="Your name"
+                  required
+                />
+              </label>
+              <label>
+                Phone number
+                <input
+                  name="phone"
+                  type="tel"
+                  placeholder="0715 431 391"
+                  required
+                />
+              </label>
+              <label>
+                Project type
+                <select name="service" defaultValue="Building construction">
+                  <option>Building construction</option>
+                  <option>Tower / mast construction</option>
+                  <option>Electrical installation</option>
+                  <option>Foundations & earthworks</option>
+                  <option>Maintenance contract</option>
+                  <option>Other</option>
+                </select>
+                <ChevronDown size={16} />
+              </label>
+              <label>
+                Project details
+                <textarea
+                  name="details"
+                  placeholder="Location, rough size, timeline..."
+                  rows={4}
+                />
+              </label>
+              <button
+                className="button button-primary form-submit"
+                type="submit"
+              >
+                <MessageCircle size={17} />{" "}
+                {submitted ? "Opening WhatsApp..." : "Send via WhatsApp"}{" "}
+                <ArrowUpRight size={16} />
+              </button>
+              <p className="form-note">
+                This opens a WhatsApp message addressed to the Milyana Tech
+                team.
+              </p>
             </form>
           </div>
         </section>
@@ -409,26 +664,75 @@ export default function Home() {
 
       <footer className="site-footer">
         <div className="page-width footer-top">
-          <button className="brand-lockup footer-brand" onClick={() => scrollToId("top")} aria-label="Back to top">
-            <span className="brand-mark" aria-hidden="true"><span /><span /></span>
-            <span className="brand-name">MILYANA<span className="brand-dot">.</span>TECH</span>
+          <button
+            className="brand-lockup footer-brand"
+            onClick={() => scrollToId("top")}
+            aria-label="Back to top"
+          >
+            <span className="brand-mark" aria-hidden="true">
+              <span />
+              <span />
+            </span>
+            <span className="brand-name">
+              MILYANA<span className="brand-dot">.</span>TECH
+            </span>
           </button>
-          <div className="footer-phrase">Structures with a clearer line of sight.</div>
-          <a href={whatsappHref} target="_blank" rel="noreferrer" className="footer-contact">Contact on WhatsApp <ArrowUpRight size={15} /></a>
+          <div className="footer-phrase">
+            Structures with a clearer line of sight.
+          </div>
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noreferrer"
+            className="footer-contact"
+          >
+            Contact on WhatsApp <ArrowUpRight size={15} />
+          </a>
         </div>
-        <div className="page-width footer-bottom"><span>© 2026 Milyana Tech</span><span>Construction / structures / systems</span><span>MT / 001</span></div>
+        <div className="page-width footer-bottom">
+          <span>© 2026 Milyana Tech</span>
+          <span>Construction / structures / systems</span>
+          <span>MT / 001</span>
+        </div>
       </footer>
 
-      <a className="floating-whatsapp" href={whatsappHref} target="_blank" rel="noreferrer" aria-label="Contact Milyana Tech on WhatsApp">
-        <MessageCircle size={21} /><span>WhatsApp</span>
+      <a
+        className="floating-whatsapp"
+        href={whatsappHref}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Contact Milyana Tech on WhatsApp"
+      >
+        <MessageCircle size={21} />
+        <span>WhatsApp</span>
       </a>
 
       {selectedProject && (
-        <div className="project-lightbox" role="dialog" aria-modal="true" aria-label={selectedProject.caption} onClick={() => setSelectedProject(null)}>
-          <button className="lightbox-close" onClick={() => setSelectedProject(null)} aria-label="Close project image"><X size={22} /></button>
-          <div className="lightbox-card" onClick={(event) => event.stopPropagation()}>
+        <div
+          className="project-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedProject.caption}
+          onClick={() => setSelectedProject(null)}
+        >
+          <button
+            className="lightbox-close"
+            onClick={() => setSelectedProject(null)}
+            aria-label="Close project image"
+          >
+            <X size={22} />
+          </button>
+          <div
+            className="lightbox-card"
+            onClick={event => event.stopPropagation()}
+          >
             <img src={selectedProject.image} alt={selectedProject.alt} />
-            <div><span>{selectedProject.id} / {selectedProject.type}</span><strong>{selectedProject.caption}</strong></div>
+            <div>
+              <span>
+                {selectedProject.id} / {selectedProject.type}
+              </span>
+              <strong>{selectedProject.caption}</strong>
+            </div>
           </div>
         </div>
       )}
