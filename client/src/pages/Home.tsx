@@ -28,13 +28,14 @@ import {
   X,
   Zap,
 } from "lucide-react";
+import { Link } from "wouter";
 
 const whatsappNumber = "254715431391";
 const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
   "Hello Milyana Tech, I would like to discuss a construction project."
 )}`;
 
-const serviceGroups = [
+export const serviceGroups = [
   {
     group: "Structure & Systems",
     items: [
@@ -227,6 +228,7 @@ export default function Home() {
             <button onClick={() => scrollToId("process")}>Process</button>
             <button onClick={() => scrollToId("projects")}>Projects</button>
             <button onClick={() => scrollToId("about")}>About</button>
+            <Link href="/scope">Project Brief</Link>
           </nav>
 
           <a className="header-cta" href={whatsappHref} target="_blank" rel="noreferrer">
@@ -254,6 +256,7 @@ export default function Home() {
           ].map(([id, label]) => (
             <button key={id} onClick={() => scrollToId(id, closeMenu)}>{label}</button>
           ))}
+          <Link href="/scope" onClick={closeMenu}>Project Brief</Link>
           <a className="mobile-nav-cta" href={whatsappHref} target="_blank" rel="noreferrer" onClick={closeMenu}>
             <MessageCircle size={17} /> WhatsApp 0715 431 391 <ArrowUpRight size={16} />
           </a>
@@ -273,9 +276,9 @@ export default function Home() {
             <h1 id="hero-title">Make the<br /><em>build</em> visible.</h1>
             <p className="hero-lede">Construction, structures and electrical systems coordinated by one team — so the work moves with fewer blind spots.</p>
             <div className="hero-actions">
-              <a className="button button-primary" href={whatsappHref} target="_blank" rel="noreferrer">
-                <MessageCircle size={17} /> Start a WhatsApp chat <ArrowUpRight size={16} />
-              </a>
+              <Link href="/scope" className="button button-primary">
+                <ClipboardCheck size={17} /> Start your project brief <ArrowUpRight size={16} />
+              </Link>
               <button className="text-link light-link" onClick={() => scrollToId("projects")}>
                 See selected work <ArrowDownRight size={16} />
               </button>
