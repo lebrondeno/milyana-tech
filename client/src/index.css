@@ -266,6 +266,10 @@
 .contact-details div { display: grid; gap: 6px; }
 .contact-details span { color: #858b82; font-weight: 700; }
 .contact-details strong { color: #f0eee8; font-size: 13px; font-weight: 500; }
+.contact-details strong.multiline { display: grid; gap: 5px; }
+.contact-details .tel-row { display: flex; align-items: baseline; gap: 7px; }
+.tel-link { color: inherit; text-decoration: none; }
+.tel-link:hover { text-decoration: underline; }
 .quote-form { align-self: end; padding: 30px; background: #f0eee8; color: var(--foreground); }
 .form-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; color: #6d706a; font-weight: 700; }
 .form-heading svg { color: var(--accent); }
@@ -285,6 +289,7 @@
 .footer-contact { display: inline-flex; align-items: center; gap: 7px; color: #f0eee8; font-size: 12px; text-decoration: none; }
 .footer-contact svg { color: var(--accent); transition: transform 180ms var(--ease-out); }
 .footer-bottom { display: flex; justify-content: space-between; gap: 18px; padding-top: 20px; border-top: 1px solid #343a35; color: #6f756e; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; }
+.footer-legal { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; padding-right: 90px; color: #565b55; font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; }
 .floating-whatsapp { position: fixed; z-index: 45; right: 22px; bottom: 20px; display: inline-flex; align-items: center; gap: 8px; padding: 13px 15px; color: var(--foreground); background: var(--accent); box-shadow: 0 10px 25px rgba(20, 24, 22, 0.16); text-decoration: none; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; transition: transform 160ms var(--ease-out), background 180ms var(--ease-out); }
 .floating-whatsapp:hover { background: #f08a4f; transform: translateY(-3px); }
 

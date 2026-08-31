@@ -190,7 +190,7 @@ export default function Scope() {
 
             {step === 1 && (
               <div>
-                <h3 className="scope-step-heading">What do you need built?</h3>
+                <h3 className="scope-step-heading">What do you need?</h3>
                 {serviceGroups.map((group) => (
                   <div className="service-group" key={group.group}>
                     <div className="service-group-label">{group.group}</div>
@@ -223,7 +223,7 @@ export default function Scope() {
 
             {step === 2 && selectedService && (
               <div>
-                <h3 className="scope-step-heading">A bit more about the {selectedService.title.toLowerCase()}.</h3>
+                <h3 className="scope-step-heading">{selectedService.title} — a few more details.</h3>
                 <div className="quote-form">
                   <div className="form-heading"><span>PROJECT DETAILS</span></div>
                   {fields.map((field) =>
@@ -322,7 +322,7 @@ export default function Scope() {
                   <label>Full name<input name="name" type="text" placeholder="Your name" required /></label>
                   <label>Phone number<input name="phone" type="tel" placeholder="0715 431 391" required /></label>
                   <button className="button button-primary form-submit" type="submit">
-                    Generate my brief <ArrowUpRight size={16} />
+                    Review my brief <ArrowUpRight size={16} />
                   </button>
                 </form>
               </div>

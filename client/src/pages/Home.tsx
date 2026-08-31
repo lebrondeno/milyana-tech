@@ -34,6 +34,11 @@ const whatsappNumber = "254715431391";
 const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
   "Hello Milyana Tech, I would like to discuss a construction project."
 )}`;
+// Using Gmail until milyanatech.co.ke domain email is set up.
+const contactEmail = "milyanatech@gmail.com";
+// Alt number is a landline/alt contact, not confirmed to have WhatsApp — WhatsApp links always use whatsappNumber above.
+const mainPhone = { display: "+254 715 431391", href: "tel:+254715431391" };
+const altPhone = { display: "+254 798 577334", href: "tel:+254798577334" };
 
 export const serviceGroups = [
   {
@@ -272,7 +277,7 @@ export default function Home() {
           <div className="hero-gridline hero-gridline-left" aria-hidden="true" />
           <div className="hero-gridline hero-gridline-bottom" aria-hidden="true" />
           <div className="hero-content page-width">
-            <div className="eyebrow light-eyebrow"><Crosshair size={13} /> Construction technology / Nairobi</div>
+            <div className="eyebrow light-eyebrow"><Crosshair size={13} /> General contractor / Nairobi, Kenya</div>
             <h1 id="hero-title">Make the<br /><em>build</em> visible.</h1>
             <p className="hero-lede">Construction, structures and electrical systems coordinated by one team — so the work moves with fewer blind spots.</p>
             <div className="hero-actions">
@@ -284,7 +289,7 @@ export default function Home() {
               </button>
             </div>
             <div className="hero-meta">
-              <div><span className="meta-key">01</span><span>Site-first thinking</span></div>
+              <div><span className="meta-key">01</span><span>Site visit before every quote</span></div>
               <div><span className="meta-key">02</span><span>One accountable team</span></div>
               <div><span className="meta-key">03</span><span>Clear handover path</span></div>
             </div>
@@ -300,10 +305,10 @@ export default function Home() {
               <h2 id="intro-title">Good construction starts with a clearer <span>brief.</span></h2>
             </div>
             <div className="intro-copy">
-              <p className="lead-copy">The site is where the decisions become real. Milyana Tech brings the structure, systems and management around the same table — before the gaps become expensive.</p>
+              <p className="lead-copy">Most cost overruns start with a vague brief: missed site conditions, wrong quantities, nobody answerable for the numbers. We fix that before ground is broken — one survey, one drawing set, one manager who owns the outcome.</p>
               <div className="intro-points">
                 <div><Check size={16} /><span>Drawings and site conditions read together.</span></div>
-                <div><Check size={16} /><span>Scope, schedule and accountability in one line of sight.</span></div>
+                <div><Check size={16} /><span>One person answerable for scope, schedule and budget.</span></div>
                 <div><Check size={16} /><span>Practical updates for owners, teams and contractors.</span></div>
               </div>
               <button className="text-link dark-link" onClick={() => scrollToId("contact")}>Talk through your build <ArrowUpRight size={16} /></button>
@@ -320,7 +325,7 @@ export default function Home() {
             <div className="section-kicker light-kicker"><span className="section-index">02</span><span>What we build</span><span className="rule" /></div>
             <div className="section-heading-row">
               <h2 id="services-title">From groundworks<br /><span>to handover.</span></h2>
-              <p>One construction partner across the moments where detail matters most.</p>
+              <p>Structural trades and site services, coordinated from one place.</p>
             </div>
             <div className="services-list">
               {serviceGroups.map((group) => (
@@ -390,9 +395,17 @@ export default function Home() {
             <div className="contact-copy">
               <div className="section-kicker light-kicker"><span className="section-index">05</span><span>Start a project</span><span className="rule" /></div>
               <h2 id="contact-title">Tell us what<br /><span>you’re building.</span></h2>
-              <p>Send the basics. We’ll pick up the conversation on WhatsApp and help shape the next practical step.</p>
+              <p>Send the basics. We’ll reply on WhatsApp with next steps.</p>
               <a className="whatsapp-line" href={whatsappHref} target="_blank" rel="noreferrer"><MessageCircle size={18} /> <span>0715 431 391</span> <ArrowUpRight size={16} /></a>
               <div className="contact-details">
+                <div>
+                  <span>Phone</span>
+                  <strong className="multiline">
+                    <div className="tel-row"><a className="tel-link" href={mainPhone.href}>{mainPhone.display}</a><span>Main</span></div>
+                    <div className="tel-row"><a className="tel-link" href={altPhone.href}>{altPhone.display}</a><span>Alt</span></div>
+                  </strong>
+                </div>
+                <div><span>Email</span><strong><a className="tel-link" href={`mailto:${contactEmail}`}>{contactEmail}</a></strong></div>
                 <div><span>Site office</span><strong>Industrial Area, Nairobi, Kenya</strong></div>
                 <div><span>Response</span><strong>Usually within two working days</strong></div>
               </div>
@@ -401,7 +414,7 @@ export default function Home() {
               <div className="form-heading"><span>PROJECT INTAKE</span><CircleDot size={17} /></div>
               <label>Full name<input name="name" type="text" placeholder="Your name" required /></label>
               <label>Phone number<input name="phone" type="tel" placeholder="0715 431 391" required /></label>
-              <label>Project type<select name="service" defaultValue="Building construction"><option>Building construction</option><option>Tower / mast construction</option><option>Electrical installation</option><option>Foundations & earthworks</option><option>Maintenance contract</option><option>Other</option></select><ChevronDown size={16} /></label>
+              <label>Project type<select name="service" defaultValue="Building construction"><option>Tower & mast construction</option><option>Building construction</option><option>Electrical installations</option><option>Waterworks</option><option>Foundations & earthworks</option><option>Structural maintenance</option><option>Design & project management</option><option>Cleaning services</option><option>Landscaping</option><option>General supplies</option><option>Tents & event services</option><option>Other</option></select><ChevronDown size={16} /></label>
               <label>Project details<textarea name="details" placeholder="Location, rough size, timeline..." rows={4} /></label>
               <button className="button button-primary form-submit" type="submit"><MessageCircle size={17} /> {submitted ? "Opening WhatsApp..." : "Send via WhatsApp"} <ArrowUpRight size={16} /></button>
               <p className="form-note">This opens a WhatsApp message addressed to the Milyana Tech team.</p>
@@ -419,7 +432,11 @@ export default function Home() {
           <div className="footer-phrase">Structures with a clearer line of sight.</div>
           <a href={whatsappHref} target="_blank" rel="noreferrer" className="footer-contact">Contact on WhatsApp <ArrowUpRight size={15} /></a>
         </div>
-        <div className="page-width footer-bottom"><span>© 2026 Milyana Tech</span><span>Construction / structures / systems</span><span>MT / 001</span></div>
+        <div className="page-width footer-bottom"><span>© 2026 Milyana Tech</span><span>Construction / structures / site services</span><span>MT / 001</span></div>
+        <div className="page-width footer-legal">
+          <span>P.O. Box 111, Siaya · Ugenya District, Ukwala · Busia Sega Road, Milyana Tech Block, Sega</span>
+          <span><a className="tel-link" href={mainPhone.href}>{mainPhone.display}</a> · <a className="tel-link" href={altPhone.href}>{altPhone.display}</a></span>
+        </div>
       </footer>
 
       <a className="floating-whatsapp" href={whatsappHref} target="_blank" rel="noreferrer" aria-label="Contact Milyana Tech on WhatsApp">
