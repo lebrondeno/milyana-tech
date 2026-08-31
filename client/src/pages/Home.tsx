@@ -288,6 +288,7 @@ export default function Home() {
                 See selected work <ArrowDownRight size={16} />
               </button>
             </div>
+            <div className="hero-divider section-kicker light-kicker"><span className="section-index">—</span><span>At a glance</span><span className="rule" /></div>
             <div className="hero-meta">
               <div><span className="meta-key">01</span><span>Site visit before every quote</span></div>
               <div><span className="meta-key">02</span><span>One accountable team</span></div>
